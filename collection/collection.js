@@ -352,7 +352,7 @@
              return vg.length ? "Games you marked as very good condition (" + vg.join(", ") + ") use the 85th percentile instead (needs 6+ sales, never above the highest sale). " : ""; })()
         + (sl ? "Sealed games (Kung Fu) are valued from sealed sales. " : "")
         + (EX.length ? "Graded extras use the nearest WATA/CGC auction and eBay sales. " : "")
-        + "PriceCharting = PriceCharting's own current values, for comparison. ") + '<a href="valuation_2026-10-09.md" target="_blank" rel="noopener">Full table with every sale ›</a>'
+        + "PriceCharting = PriceCharting's own current values, for comparison. ") + '<a href="valuation_2026-12-01.md" target="_blank" rel="noopener">Full table with every sale ›</a>'
        : esc("Game value = PriceCharting PAL value for each owned game in its condition."));
     var differs = hasLocal && JSON.stringify(sortObj(local)) !== JSON.stringify(sortObj(pub||{}));
     $("src-local").hidden = !(src==="pub" && differs); $("src-pub").hidden = src!=="local";
