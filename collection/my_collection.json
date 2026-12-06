@@ -1,10 +1,10 @@
 {
   "meta": {
     "owner": "w van der bellen",
-    "source": "checklist paste in chat 2026-10-09; corrections 2026-10-09: + Pinball, - DuckTales 2, + TaleSpin, + Metal Gear, + Terminator 2, + Blue Shadow, + WWF WrestleMania Challenge, + Airwolf, + Section-Z (all CIB), - Golf, - WWF WrestleMania, + extra: Zelda gold WATA 7.0 cart (graded, not counted as a game), + extra: Zelda CIB WATA 7.5 Rev-A (graded, not counted as a game), + Snake's Revenge, + Nintendo World Cup (standalone) (CIB); Kung Fu = factory sealed; Punch-Out!! corrected to Mike Tyson's Punch-Out!! (CIB); Castlevania I–III graded 'very good' by the owner; The Lion King = German version Der König der Löwen (PAL-B NOE); 11 Nov 2026: + Donkey Kong 3, + Bubble Bobble, + Mach Rider (all PAL-B, CIB; purchase price €40 each)",
-    "updated": "2026-11-11T12:22+01:00",
-    "count": 53,
-    "cib": 52,
+    "source": "checklist paste in chat 2026-10-09; corrections 2026-10-09: + Pinball, - DuckTales 2, + TaleSpin, + Metal Gear, + Terminator 2, + Blue Shadow, + WWF WrestleMania Challenge, + Airwolf, + Section-Z (all CIB), - Golf, - WWF WrestleMania, + extra: Zelda gold WATA 7.0 cart (graded, not counted as a game), + extra: Zelda CIB WATA 7.5 Rev-A (graded, not counted as a game), + Snake's Revenge, + Nintendo World Cup (standalone) (CIB); Kung Fu = factory sealed; Punch-Out!! corrected to Mike Tyson's Punch-Out!! (CIB); Castlevania I–III graded 'very good' by the owner; The Lion King = German version Der König der Löwen (PAL-B NOE); 11 Nov 2026: + Donkey Kong 3, + Bubble Bobble, + Mach Rider (all PAL-B, CIB; purchase price €40 each); 6 Dec 2026: + Tetris (Rev-A, PAL, CIB; purchase price €25)",
+    "updated": "2026-12-06T19:20+01:00",
+    "count": 54,
+    "cib": 53,
     "loose": 0,
     "black_box": 15,
     "list": "games_master.json (PAL, 347)",
@@ -468,6 +468,16 @@
       "purchase_price": 50.0,
       "purchase_date": "",
       "purchase_note": ""
+    },
+    {
+      "id": "tetris",
+      "title": "Tetris",
+      "condition": "CIB",
+      "added": "2026-12-06",
+      "purchase_price": 25.0,
+      "purchase_date": "",
+      "purchase_note": "",
+      "revision": "Rev-A"
     },
     {
       "id": "the-legend-of-zelda",

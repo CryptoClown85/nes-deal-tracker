@@ -87,9 +87,13 @@
   var WLG = (function(){   // wishlist: same per-device localStorage key as the collection preview
     var nt = function(s){ return String(s||"").toLowerCase().replace(/&/g," and ").replace(/[^a-z0-9]+/g,""); };
     var out = {u:{}, t:{}};
+    var OWNED = {"airwolf": 1, "balloon-fight": 1, "batman-return-of-the-joker": 1, "batman-the-video-game": 1, "battletoads": 1, "blue-shadow": 1, "bubble-bobble": 1, "castlevania": 1, "castlevania-ii-simon-s-quest": 1, "castlevania-iii-dracula-s-curse": 1, "chip-n-dale-rescue-rangers": 1, "chip-n-dale-rescue-rangers-2": 1, "defender-of-the-crown": 1, "donkey-kong": 1, "donkey-kong-3": 1, "double-dragon": 1, "double-dragon-ii-the-revenge": 1, "double-dragon-iii-the-sacred-stones": 1, "duck-hunt": 1, "ducktales": 1, "excitebike": 1, "gyromite": 1, "ice-climber": 1, "joe-mac-caveman-ninja": 1, "kid-icarus": 1, "knight-rider": 1, "kung-fu": 1, "mach-rider": 1, "mario-bros": 1, "mega-man": 1, "mega-man-2": 1, "metal-gear": 1, "mike-tyson-s-punch-out": 1, "nintendo-world-cup": 1, "pinball": 1, "popeye": 1, "probotector": 1, "rad-racer": 1, "rush-n-attack": 1, "section-z": 1, "shadow-warriors": 1, "snake-s-revenge": 1, "soccer": 1, "super-mario-bros": 1, "super-mario-bros-2": 1, "super-mario-bros-3": 1, "talespin": 1, "tennis": 1, "terminator-2-judgment-day": 1, "tetris": 1, "the-legend-of-zelda": 1, "the-lion-king": 1, "wwf-wrestlemania-challenge": 1, "zelda-ii-the-adventure-of-link": 1};
     out.load = function(){ var ids = {}; out.u = {}; out.t = {};
       try { if (localStorage.getItem("nes-wishlist-v1") === null) localStorage.setItem("nes-wishlist-v1", JSON.stringify(["metroid"])); } catch(e){}
-      try { (JSON.parse(localStorage.getItem("nes-wishlist-v1")||"[]")||[]).forEach(function(i){ ids[i]=1; }); } catch(e){}
+      try { var raw = JSON.parse(localStorage.getItem("nes-wishlist-v1")||"[]")||[];
+        var keep = raw.filter(function(i){ return !OWNED[i]; });
+        if (keep.length !== raw.length) try { localStorage.setItem("nes-wishlist-v1", JSON.stringify(keep)); } catch(e){}
+        keep.forEach(function(i){ ids[i]=1; }); } catch(e){}
       (window.NES_GAMES||[]).forEach(function(g){ if (ids[g.id]) { out.u[g.u] = 1; out.t[nt(g.pt||g.t)] = 1; } }); };
     out.is = function(r){ return !!(r.pc_title && (out.u[r.pc_url] || out.t[nt(r.pc_title)])); };
     out.load(); return out; })();
