@@ -21,5 +21,9 @@ window.NES_ART_OVERRIDES = {
  "shadow-warriors": {
   "src": "boxart/override/shadow-warriors.jpg",
   "note": "original PAL cover with the masked ninja (same art as US Ninja Gaiden, 'Ninja Gaiden' subtitle) – libretro-thumbnails 'Shadow Warriors (1991-08-15)(Tecmo)(EU)'; replaces the later unmasked-Ryu cover"
+ },
+ "tetris": {
+  "src": "boxart/override/tetris-reva.jpg",
+  "note": "NTSC (USA) Rev-A box – 'REV-A' is printed on the front, to the right of the Official Nintendo Seal of Quality. High-res front scan from LaunchBox 'Box - Front (North America)' https://gamesdb.launchbox-app.com/games/images/1382-tetris (image https://images.launchbox-app.com/5a267cce-a73a-44b4-8ac7-1525a680fc0f.jpg). PAL Tetris boxes (German Europa-Version, Mattel PAL) do not carry a REV-A mark; Rev-A is a US/NTSC packaging variant, and every known USA Nintendo Tetris release is REV-A (The Legend of NES)."
  }
 };
