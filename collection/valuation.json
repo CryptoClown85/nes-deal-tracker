@@ -2,10 +2,10 @@
  "valued": "2026-12-01",
  "fx_usd_per_eur": 1.1206,
  "method": {
-  "sales_used": 752,
-  "sales_excluded": 102,
-  "outliers_dropped": 48,
-  "source": "PriceCharting PAL NES sold listings (eBay), fetched 1 Dec 2026; Tetris sales fetched 6 Dec 2026",
+  "sales_used": 763,
+  "sales_excluded": 98,
+  "outliers_dropped": 49,
+  "source": "PriceCharting PAL NES sold listings (eBay), fetched 1 Dec 2026; Tetris revalued 7 Dec 2026 from NTSC PriceCharting NES",
   "window": "past 12 months; 24–36 months if fewer than 5 sales",
   "good": "70th percentile of the sales when there are ≥6, otherwise the median",
   "very_good": "85th percentile of the sales (≥6, window extended to 24–36 months if needed), capped at the highest sale"
@@ -698,16 +698,25 @@
   },
   "tetris": {
    "condition": "CIB",
-   "careful": 40,
-   "good": 55,
-   "pc": 37,
-   "n": 17,
+   "careful": 22,
+   "good": 27,
+   "pc": 22,
+   "n": 28,
    "window": "12m",
-   "from": "2025-12-06",
-   "to": "2026-12-04",
+   "from": "2026-10-31",
+   "to": "2026-12-05",
    "few": false,
-   "basis": "median & P70 of 17 sales (12m)",
-   "pc_url": "https://www.pricecharting.com/game/pal-nes/tetris"
+   "basis": "median & P70 of 28 sales (12m)",
+   "pc_url": "https://www.pricecharting.com/game/nes/tetris",
+   "source_url": "https://www.pricecharting.com/game/nes/tetris",
+   "source_region": "NTSC",
+   "source_note": "priced from US/NTSC sales (PriceCharting NES Tetris), converted USD→EUR at the ECB rate",
+   "l5": {
+    "n": 5,
+    "avg_eur": 22.01,
+    "from": "2026-11-28",
+    "to": "2026-12-05"
+   }
   },
   "the-legend-of-zelda": {
    "condition": "CIB",

@@ -1,15 +1,15 @@
 # NES collection valuation – 1 Dec 2026
 
 Owner: w van der bellen · 54 games (53 CIB + Kung Fu factory sealed) + 2 graded extras. Prices in EUR at the tracker's FX rate for 1 Dec 2026 (1 EUR = 1.1206 USD).
-Update 9 Oct 2026 23:50: Punch-Out!! corrected to Mike Tyson's Punch-Out!! (PAL, CIB). Update 10 Oct 2026: The Lion King is the German version (Der König der Löwen, PAL-B NOE), valued from German-version sales only. Update 11 Nov 2026: + Donkey Kong 3, + Bubble Bobble, + Mach Rider (all PAL-B CIB), valued the same way from their PriceCharting PAL sold listings (windows as of 11 Nov 2026). Update 6 Dec 2026: + Tetris (Rev-A, PAL, CIB), valued from the PriceCharting PAL Tetris sold listings (fetched 6 Dec 2026; last-5 / median / P70 use the usual CIB filters).
+Update 9 Oct 2026 23:50: Punch-Out!! corrected to Mike Tyson's Punch-Out!! (PAL, CIB). Update 10 Oct 2026: The Lion King is the German version (Der König der Löwen, PAL-B NOE), valued from German-version sales only. Update 11 Nov 2026: + Donkey Kong 3, + Bubble Bobble, + Mach Rider (all PAL-B CIB), valued the same way from their PriceCharting PAL sold listings (windows as of 11 Nov 2026). Update 6 Dec 2026: + Tetris (Rev-A, PAL, CIB), valued from the PriceCharting PAL Tetris sold listings (fetched 6 Dec 2026; last-5 / median / P70 use the usual CIB filters). Update 7 Dec 2026: Tetris reclassified as the user's NTSC (US Rev-A) copy and revalued from the PriceCharting NES (US) Tetris page (fetched 7 Dec 2026).
 
 ## Totals
 
 | | Conservative (median) | Good condition (P70) | PriceCharting |
 |---|---:|---:|---:|
-| Games (54) | €5.088 | €6.573 | €5.293 |
+| Games (54) | €5.070 | €6.545 | €5.278 |
 | Graded extras (2) | €487 | €647 | €461 (gold cart not priced by PC) |
-| **Overall** | **€5.575** | **€7.220** | **€5.754** |
+| **Overall** | **€5.557** | **€7.192** | **€5.739** |
 
 ## Method
 
@@ -54,7 +54,7 @@ No WATA 7.0 sale of a 5-screw gold cart found. Nearest graded-cart sales of the 
 - **The Lion King (Der König der Löwen, PAL-B NOE)**: PriceCharting has no separate German product (only Le Roi Lion), so only the German-version sales on its PAL The Lion King page were used (titled König der Löwen / NOE / German): 4 in 36 months (€51 Aug 2025, €48 Mar 2025, €29 and €45 May 2024), median €46. English PAL-A (UKV) and SCN copies sell for far more (€200+), which is why the mixed PriceCharting value (€126) is much higher; that €126 is shown for reference only.
 - Wide spreads (P70 rests on 1–2 sales): Mega Man, Mario Bros., Castlevania III, Batman: Return of the Joker.
 - Donkey Kong, Mario Bros., Popeye: PriceCharting's PAL CIB tables include Game & Watch handheld sales; excluded here.
-- PAL-A vs PAL-B: most sales don't state the region (544 unstated, 114 PAL-B, 94 PAL-A); differences are game-specific and too thin for a blanket adjustment (per-game medians in the CSV).
+- PAL-A vs PAL-B: most sales don't state the region (561 unstated, 113 PAL-B, 89 PAL-A); differences are game-specific and too thin for a blanket adjustment (per-game medians in the CSV).
 
 ## Full table
 
