@@ -354,7 +354,7 @@
              return vg.length ? "Games you marked as very good condition (" + vg.join(", ") + ") use the 85th percentile instead (needs 6+ sales, never above the highest sale). " : ""; })()
         + (sl ? "Sealed games (Kung Fu) are valued from sealed sales. " : "")
         + (EX.length ? "Graded extras use the nearest WATA/CGC auction and eBay sales. " : "")
-        + "PriceCharting = PriceCharting's own current values, for comparison. ") + '<a href="valuation_2026-12-01.md" target="_blank" rel="noopener">Full table with every sale ›</a>'
+        + "PriceCharting = PriceCharting's own current values, for comparison. ") + '<a href="'+esc(VAL.report||"valuation_2026-12-01.md")+'" target="_blank" rel="noopener">Full table with every sale ›</a>'
        : esc("Game value = PriceCharting PAL value for each owned game in its condition."));
     var differs = hasLocal && JSON.stringify(sortObj(local)) !== JSON.stringify(sortObj(pub||{}));
     $("src-local").hidden = !(src==="pub" && differs); $("src-pub").hidden = src!=="local";
@@ -398,7 +398,14 @@
     stats(); render();
   });
   // live listings from the tracker (same site)
-  fetch("../data.json", {cache:"no-cache"}).then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
+  // (the tracker's data.js is loaded by an async <script id="nes-data" src="../data.js"> in index.html: same file/URL as the tracker page,
+  //  so it is downloaded once; it sets window.NES_DATA)
+  function whenData(cb){
+    function go(){ try { cb(window.NES_DATA); } catch(e){} }
+    var el = document.getElementById("nes-data");
+    if (window.NES_DATA) go(); else if (el) el.addEventListener("load", go);
+  }
+  whenData(function(d){
     if (!d) return;
     (d.listings||[]).forEach(function(x){
       if (x.status!=="active" || !x.pc_title || !x.eur || x.eur.total==null) return;
@@ -412,6 +419,6 @@
       });
     });
     liveLoaded = true; render();
-  }).catch(function(){});
+  });
   stats(); render();
 })();
