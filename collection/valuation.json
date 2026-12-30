@@ -2,10 +2,10 @@
  "valued": "2026-12-08",
  "fx_usd_per_eur": 1.0846,
  "method": {
-  "sales_used": 778,
-  "sales_excluded": 98,
-  "outliers_dropped": 47,
-  "source": "PriceCharting sold listings (eBay): the deal tracker's cached PAL pages plus the NTSC pages of the NTSC copies; USD→EUR at the ECB rate of 2026-12-08 (1 EUR = 1.0846 USD)",
+  "sales_used": 787,
+  "sales_excluded": 99,
+  "outliers_dropped": 48,
+  "source": "PriceCharting sold listings (eBay): the deal tracker's cached PAL pages plus the NTSC pages of the NTSC copies; USD→EUR at the ECB rate of 2026-12-08 (1 EUR = 1.0846 USD); Metroid added and valued 2026-12-30 from PriceCharting PAL NES at the ECB rate of 2026-12-30 (1 EUR = 1.0597 USD); other games keep their 2026-12-08 values",
   "window": "past 12 months; 24–36 months if fewer than 5 sales",
   "good": "70th percentile of the sales when there are ≥6, otherwise the median",
   "very_good": "85th percentile of the sales (≥6, window extended to 24–36 months if needed), capped at the highest sale"
@@ -466,6 +466,19 @@
    "basis": "median & P70 of 8 sales (12m)",
    "pc_url": "https://www.pricecharting.com/game/pal-nes/metal-gear"
   },
+  "metroid": {
+   "condition": "CIB",
+   "careful": 306,
+   "good": 339,
+   "pc": 261,
+   "n": 9,
+   "window": "12m",
+   "from": "2026-01-04",
+   "to": "2026-12-04",
+   "few": false,
+   "basis": "median & P70 of 9 sales (12m)",
+   "pc_url": "https://www.pricecharting.com/game/pal-nes/metroid"
+  },
   "mike-tyson-s-punch-out": {
    "condition": "CIB",
    "careful": 188,
@@ -809,5 +822,5 @@
    ]
   }
  },
- "report": "valuation_2026-12-08.md"
+ "report": "valuation_2026-12-30.md"
 }

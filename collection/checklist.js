@@ -68,6 +68,7 @@
       var row = b.closest(".row"), id = row.dataset.id, v = b.dataset.v;
       if (v) own[id] = v; else delete own[id];
       save();
+      pruneWishlist(publishedCollection);
       row.className = "row " + (v||"");
       row.querySelectorAll(".pick button").forEach(function(x){ x.setAttribute("aria-pressed", x===b ? "true" : "false"); });
       stats();
@@ -108,6 +109,24 @@
       render();
     }).catch(function(){});
   }
+  // Games in the published collection must never remain on this device's wishlist.
+  function pruneWishlist(d){
+    try {
+      var raw = JSON.parse(localStorage.getItem("nes-wishlist-v1")||"[]")||[];
+      var published = {};
+      ((d && d.games)||[]).forEach(function(x){ published[x.id]=1; });
+      var keep = raw.filter(function(id){ return !published[id] && !own[id]; });
+      if (keep.length !== raw.length) localStorage.setItem("nes-wishlist-v1", JSON.stringify(keep));
+    } catch(e){}
+  }
+  var publishedCollection = null;
+  fetch("my_collection.json", {cache:"no-cache"}).then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
+    if (!d) return;
+    publishedCollection = d;
+    pruneWishlist(d);
+  }).catch(function(){});
+  window.addEventListener("storage", function(e){ if (e.key==="nes-wishlist-v1" && publishedCollection) pruneWishlist(publishedCollection); });
+
   window.addEventListener("storage", function(e){ if (e.key===KEY) { own = load(); render(); } });
   render();
 })();

@@ -31,15 +31,16 @@
   function norm(s){ return String(s||"").toLowerCase().replace(/&/g," and ").replace(/\b(the|a|an|of|in)\b/g," ").replace(/[^a-z0-9]+/g,""); }
   var WLKEY = "nes-wishlist-v1";   // wishlist: unowned game ids, saved on this device only (shared with the tracker preview)
   var WL = {}, WLMETA = {};
-  var WLSEED = ["metroid"];   // default wishlist, applied once when this device has none saved yet
+  var WLSEED = [];   // default wishlist, applied once when this device has none saved yet
   try { if (localStorage.getItem(WLKEY) === null) localStorage.setItem(WLKEY, JSON.stringify(WLSEED)); } catch(e){}
   function isOwned(id){ return !!(own[id] || (pub && pub[id])); }  // published collection wins, even if this device's ticks or localStorage differ
   function wlLoad(){ WL = {}; try { (JSON.parse(localStorage.getItem(WLKEY)||"[]")||[]).forEach(function(id){ if (BYID[id] && !isOwned(id)) WL[id] = 1; }); } catch(e){} }
   function wlSave(){ try { localStorage.setItem(WLKEY, JSON.stringify(Object.keys(WL))); } catch(e){} }
-  function wlPrune(){ var n = Object.keys(WL).length; wlLoad(); if (Object.keys(WL).length !== n) wlSave(); }  // drop owned ids from this device's storage
+  function wlPrune(){ wlLoad(); try { var raw = JSON.parse(localStorage.getItem(WLKEY)||"[]")||[];
+    var keep = Object.keys(WL); if (JSON.stringify(raw) !== JSON.stringify(keep)) wlSave(); } catch(e){} }  // drop owned ids from this device's storage
   function wlToggle(id){ if (isOwned(id)) return; if (WL[id]) delete WL[id]; else WL[id] = 1; wlSave(); render(); }
   wlLoad();
-  window.addEventListener("storage", function(e){ if (e.key===WLKEY) { wlLoad(); render(); } });
+  window.addEventListener("storage", function(e){ if (e.key===WLKEY) { wlPrune(); render(); } });
   function wl(g){ if (pub === null) return false; return !!WL[g.id] && !isOwned(g.id); }
   var HEART = '<span class="pxh" aria-hidden="true"></span>';
   var VAL = {games:{}, graded:{}, method:{}};   // valuation.json: per owned game careful (median) / good (P70) / PriceCharting, from real sold prices
